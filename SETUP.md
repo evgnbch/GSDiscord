@@ -104,7 +104,7 @@ npm --version
 
 1. **Клонирование проекта:**
    ```bash
-   git clone https://github.com/IZenApp/GSDiscord.git
+   git clone https://github.com/evgnbch/GSDiscord.git
    cd GSDiscord
    ```
 
@@ -124,7 +124,7 @@ npm --version
 4. **Размещение учетных данных:**
    ```bash
    # Скопируйте скачанный JSON файл
-   cp path/to/your/credentials.json credentials/google-credentials.json
+   cp path/to/your/credentials.json config/credentials/google-credentials.json
    ```
 
 5. **Проверка конфигурации:**
@@ -144,7 +144,7 @@ npm --version
 **Проблема:** `Error: ENOENT: no such file or directory`
 
 **Решение:**
-- Убедитесь, что файл `credentials/google-credentials.json` существует
+- Убедитесь, что файл `config/credentials/google-credentials.json` существует
 - Проверьте права доступа к файлу
 - Убедитесь, что Service Account имеет доступ к таблице
 

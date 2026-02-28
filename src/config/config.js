@@ -1,16 +1,18 @@
 import path from 'path';
-import { fileURLToPath } from 'url';
 import fs from 'fs';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 // Загружаем переменные окружения из .env файла если он существует
 const envPath = path.join(process.cwd(), 'config', '.env');
 if (fs.existsSync(envPath)) {
   const envContent = fs.readFileSync(envPath, 'utf8');
-  envContent.split('\n').forEach(line => {
-    const [key, ...valueParts] = line.split('=');
+  envContent.split('\n').forEach((line) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) {
+      return;
+    }
+
+    const [rawKey, ...valueParts] = trimmed.split('=');
+    const key = rawKey?.trim();
     if (key && valueParts.length > 0) {
       const value = valueParts.join('=').trim();
       if (value && !process.env[key]) {
@@ -27,7 +29,7 @@ export const config = {
   // Google Sheets настройки
   google: {
     scopes: ['https://www.googleapis.com/auth/spreadsheets.readonly'],
-    credentialsPath: path.join(process.cwd(), 'credentials', 'google-credentials.json'),
+    credentialsPath: path.join(process.cwd(), 'config', 'credentials', 'google-credentials.json'),
     sheetId: process.env.GOOGLE_SHEET_ID || 'YOUR_SHEET_ID_HERE',
     range: 'Sheet1!C2:F' // Диапазон данных
   },

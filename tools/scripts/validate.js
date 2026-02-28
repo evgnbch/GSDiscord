@@ -19,7 +19,7 @@ function validateConfig() {
   }
 
   // Проверка файла учетных данных
-  const credentialsPath = path.join(process.cwd(), 'credentials', 'google-credentials.json');
+  const credentialsPath = path.join(process.cwd(), 'config', 'credentials', 'google-credentials.json');
   if (!fs.existsSync(credentialsPath)) {
     console.log('❌ Файл учетных данных Google не найден');
     console.log('   Поместите файл в: config/credentials/google-credentials.json\n');
@@ -43,7 +43,7 @@ function validateConfig() {
   }
 
   // Проверка структуры проекта
-  const requiredDirs = ['src', 'src/config', 'src/services', 'src/utils', 'logs', 'credentials'];
+  const requiredDirs = ['src', 'src/config', 'src/services', 'src/utils', 'config'];
   const requiredFiles = ['src/index.js', 'src/config/config.js', 'package.json'];
 
   console.log('\n🏗️  Проверка структуры проекта...');
@@ -72,7 +72,7 @@ function validateConfig() {
   console.log('\n📦 Проверка зависимостей...');
   try {
     const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-    const requiredDeps = ['googleapis', 'google-auth-library', 'node-fetch'];
+    const requiredDeps = ['googleapis', 'google-auth-library'];
     
     requiredDeps.forEach(dep => {
       if (packageJson.dependencies && packageJson.dependencies[dep]) {

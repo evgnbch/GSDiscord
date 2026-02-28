@@ -43,5 +43,5 @@ console.log(`
 
 ✅ После выполнения всех шагов запустите: npm run validate
 
-📚 Подробная документация: docs/INSTALLATION.md
+📚 Подробная документация: SETUP.md
 `);

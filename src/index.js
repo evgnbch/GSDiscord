@@ -11,6 +11,7 @@ class GSDiscordBot {
     this.googleSheetsService = new GoogleSheetsService();
     this.discordService = new DiscordService();
     this.isRunning = false;
+    this.isChecking = false;
     this.intervalId = null;
   }
 
@@ -56,6 +57,12 @@ class GSDiscordBot {
    * Основной цикл проверки обновлений
    */
   async checkUpdates() {
+    if (this.isChecking) {
+      return;
+    }
+
+    this.isChecking = true;
+
     try {
       const updates = await this.googleSheetsService.checkForUpdates();
       
@@ -66,6 +73,8 @@ class GSDiscordBot {
       }
     } catch (error) {
       logger.error('Ошибка при проверке обновлений', error);
+    } finally {
+      this.isChecking = false;
     }
   }
 

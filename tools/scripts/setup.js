@@ -2,11 +2,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import readline from 'readline';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -48,8 +44,12 @@ LOG_LEVEL=info
   }
 
   // Создание примера файла учетных данных
-  const credentialsDir = path.join(process.cwd(), 'credentials');
+  const credentialsDir = path.join(process.cwd(), 'config', 'credentials');
   const credentialsExample = path.join(credentialsDir, 'google-credentials.example.json');
+
+  if (!fs.existsSync(credentialsDir)) {
+    fs.mkdirSync(credentialsDir, { recursive: true });
+  }
   
   if (!fs.existsSync(credentialsExample)) {
     console.log('📋 Создание примера файла учетных данных...');

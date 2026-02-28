@@ -22,15 +22,15 @@ const SENSITIVE_PATTERNS = [
   /AIza[0-9A-Za-z\\-_]{35}/g,       // Google API keys
   /"type":\s*"service_account"/g,    // Service account JSON
   
-  // Generic secrets
-  /password["\s]*[:=]["\s]*[^"\s]+/gi,
-  /secret["\s]*[:=]["\s]*[^"\s]+/gi,
-  /token["\s]*[:=]["\s]*[^"\s]+/gi,
-  /key["\s]*[:=]["\s]*[^"\s]+/gi,
+  // Generic secrets (более строгие шаблоны, чтобы уменьшить false positive)
+  /password["\s]*[:=]["\s]*[^"\s]{8,}/gi,
+  /secret["\s]*[:=]["\s]*[^"\s]{8,}/gi,
+  /token["\s]*[:=]["\s]*[^"\s]{8,}/gi,
+  /(?:api[_-]?key|private[_-]?key|client[_-]?secret|auth[_-]?token|access[_-]?token)["\s]*[:=]["\s]*[^"\s]{8,}/gi,
 ];
 
 const SENSITIVE_KEYWORDS = [
-  'password', 'secret', 'token', 'key', 'auth', 'credential',
+  'password', 'secret', 'token', 'credential',
   'webhook', 'api_key', 'private_key', 'client_secret'
 ];
 
@@ -209,7 +209,7 @@ function printResults() {
   
   if (errorCount > 0) {
     console.log('\n🔥 CRITICAL: Fix all errors before committing!');
-    console.log('📚 See docs/SECURITY.md for guidance');
+    console.log('📚 See README.md and SETUP.md for guidance');
     process.exit(1);
   } else if (warningCount > 0) {
     console.log('\n💡 Please review warnings before proceeding');

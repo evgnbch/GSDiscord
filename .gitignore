@@ -5,11 +5,13 @@
 # Environment variables
 .env
 .env.*
+config/.env
 !.env.example
 !.env.template
 
 # Google Service Account и учетные данные
 credentials/
+config/credentials/
 keys/
 secrets/
 certs/

@@ -4,14 +4,14 @@
 
 ![GSDiscord Banner](tools/assets/header.svg)
 
-[![Node.js](https://img.shields.io/badge/Node.js-14.x+-green.svg?style=for-the-badge&logo=node.js)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-18.x+-green.svg?style=for-the-badge&logo=node.js)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Bot-7289da.svg?style=for-the-badge&logo=discord)](https://discord.com/)
 [![Google Sheets](https://img.shields.io/badge/Google%20Sheets-API-34A853.svg?style=for-the-badge&logo=google-sheets)](https://developers.google.com/sheets/api)
 
-[![GitHub stars](https://img.shields.io/github/stars/IZenApp/GSDiscord?style=for-the-badge)](https://github.com/IZenApp/GSDiscord/stargazers)
-[![GitHub issues](https://img.shields.io/github/issues/IZenApp/GSDiscord?style=for-the-badge)](https://github.com/IZenApp/GSDiscord/issues)
-[![GitHub forks](https://img.shields.io/github/forks/IZenApp/GSDiscord?style=for-the-badge)](https://github.com/IZenApp/GSDiscord/network)
+[![GitHub stars](https://img.shields.io/github/stars/evgnbch/GSDiscord?style=for-the-badge)](https://github.com/evgnbch/GSDiscord/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/evgnbch/GSDiscord?style=for-the-badge)](https://github.com/evgnbch/GSDiscord/issues)
+[![GitHub forks](https://img.shields.io/github/forks/evgnbch/GSDiscord?style=for-the-badge)](https://github.com/evgnbch/GSDiscord/network)
 
 </div>
 
@@ -29,7 +29,7 @@
 
 ## 📋 Требования
 
-- **Node.js** версии 14.x или выше
+- **Node.js** версии 18.x или выше
 - **npm** (поставляется с Node.js)
 - **Google Cloud Project** с включенным Google Sheets API
 - **Discord сервер** с правами на создание вебхуков
@@ -39,7 +39,7 @@
 ### 1. Клонирование репозитория
 
 ```bash
-git clone https://github.com/IZenApp/GSDiscord.git
+git clone https://github.com/evgnbch/GSDiscord.git
 cd GSDiscord
 ```
 
@@ -172,7 +172,7 @@ GSDiscord/
 - `logs/` (могут содержать чувствительную информацию)
 - Любые файлы с токенами, паролями, API ключами
 
-**📚 Подробнее:** [docs/SECURITY.md](docs/SECURITY.md)
+**📚 Подробнее:** [SETUP.md](SETUP.md)
 
 ---
 
@@ -259,7 +259,7 @@ tail -f logs/$(date +%Y-%m-%d).log
 
 ## 🤝 Вклад в проект
 
-Любые вклады **очень ценятся**! Прочитайте [CONTRIBUTING.md](CONTRIBUTING.md) для подробной информации о том, как участвовать в развитии проекта.
+Любые вклады **очень ценятся**! Создайте issue или pull request с описанием изменений.
 
 1. Fork проект
 2. Создайте ветку для новой функции (`git checkout -b feature/amazing-feature`)
@@ -275,9 +275,9 @@ tail -f logs/$(date +%Y-%m-%d).log
 
 ### 📊 Статистика проекта
 
-![GitHub repo size](https://img.shields.io/github/repo-size/IZenApp/GSDiscord?style=flat-square)
-![Lines of code](https://img.shields.io/tokei/lines/github/IZenApp/GSDiscord?style=flat-square)
-![GitHub last commit](https://img.shields.io/github/last-commit/IZenApp/GSDiscord?style=flat-square)
+![GitHub repo size](https://img.shields.io/github/repo-size/evgnbch/GSDiscord?style=flat-square)
+![Lines of code](https://img.shields.io/tokei/lines/github/evgnbch/GSDiscord?style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/evgnbch/GSDiscord?style=flat-square)
 
 </div>
 
@@ -287,16 +287,16 @@ tail -f logs/$(date +%Y-%m-%d).log
 
 ## 👥 Авторы
 
-- **IZenApp** - *Основной разработчик* - [GitHub](https://github.com/IZenApp)
+- **evgnbch** - *Основной разработчик* - [GitHub](https://github.com/evgnbch)
 
-Полный список [участников](https://github.com/IZenApp/GSDiscord/contributors) проекта.
+Полный список [участников](https://github.com/evgnbch/GSDiscord/contributors) проекта.
 
 ## 🙏 Благодарности
 
 - [Google](https://developers.google.com/sheets/api) за предоставление API для работы с Sheets
 - [Discord](https://discord.com/developers/docs/intro) за удобный API для интеграций
 - [Node.js](https://nodejs.org/) сообществу за отличные библиотеки
-- Всем [участникам](https://github.com/IZenApp/GSDiscord/contributors) проекта
+- Всем [участникам](https://github.com/evgnbch/GSDiscord/contributors) проекта
 
 ---
 
@@ -304,6 +304,6 @@ tail -f logs/$(date +%Y-%m-%d).log
 
 **⭐ Если проект был полезен, поставьте звездочку! ⭐**
 
-[🚀 Начать использовать](docs/QUICKSTART.md) • [📖 Документация](docs/INSTALLATION.md) • [🐛 Сообщить об ошибке](https://github.com/IZenApp/GSDiscord/issues) • [💡 Предложить функцию](https://github.com/IZenApp/GSDiscord/issues)
+[🚀 Начать использовать](SETUP.md) • [📖 Документация](README.md) • [🐛 Сообщить об ошибке](https://github.com/evgnbch/GSDiscord/issues) • [💡 Предложить функцию](https://github.com/evgnbch/GSDiscord/issues)
 
 </div>

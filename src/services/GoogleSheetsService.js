@@ -16,6 +16,15 @@ export class GoogleSheetsService {
     this.previousData = [];
   }
 
+  async getCurrentData() {
+    const response = await this.sheets.spreadsheets.values.get({
+      spreadsheetId: config.google.sheetId,
+      range: config.google.range,
+    });
+
+    return response.data.values || [];
+  }
+
   /**
    * Получение заголовков из Google Sheets
    * @returns {Promise<Array>} Массив заголовков
@@ -42,13 +51,8 @@ export class GoogleSheetsService {
    */
   async checkForUpdates() {
     try {
-      const response = await this.sheets.spreadsheets.values.get({
-        spreadsheetId: config.google.sheetId,
-        range: config.google.range,
-      });
-      
-      const currentData = response.data.values || [];
-      
+      const currentData = await this.getCurrentData();
+
       if (JSON.stringify(currentData) !== JSON.stringify(this.previousData)) {
         logger.info('Обнаружены обновления в Google Sheets');
         this.previousData = currentData;
@@ -68,7 +72,7 @@ export class GoogleSheetsService {
    */
   async initialize() {
     try {
-      this.previousData = await this.checkForUpdates();
+      this.previousData = await this.getCurrentData();
       logger.info('GoogleSheetsService инициализирован');
     } catch (error) {
       logger.error('Ошибка при инициализации GoogleSheetsService:', error);
