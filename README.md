@@ -13,6 +13,10 @@
 [![GitHub issues](https://img.shields.io/github/issues/evgnbch/GSDiscord?style=for-the-badge)](https://github.com/evgnbch/GSDiscord/issues)
 [![GitHub forks](https://img.shields.io/github/forks/evgnbch/GSDiscord?style=for-the-badge)](https://github.com/evgnbch/GSDiscord/network)
 
+**🔗 A Node.js bot that monitors Google Sheets in real-time and sends beautifully formatted notifications to Discord channels via webhooks. Easy to set up with secure credential management.**
+
+🌐 **Website / Homepage:** [https://github.com/evgnbch/GSDiscord](https://github.com/evgnbch/GSDiscord)
+
 </div>
 
 **GSDiscord** - это современный бот для интеграции Google Sheets с Discord. Автоматически отслеживает изменения в ваших Google таблицах и отправляет красивые уведомления в Discord каналы.
